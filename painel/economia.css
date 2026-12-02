@@ -1,0 +1,280 @@
+/* "Quanto você economiza com o Prazzo" (economia.html): a calculadora para o cliente.
+   Mesma identidade da calculadora do vendedor (calculadora.css): cores do Prazzo, a tela clara e
+   o app escuro, fontes do sistema. Layout: a abertura e os números da loja à esquerda e o resultado
+   fixo à direita, já ao lado do título (o botão do WhatsApp entra na primeira tela de um notebook);
+   no celular empilha, com a barra de economia presa embaixo. Depois, "Além da economia", a chamada
+   para o WhatsApp e o rodapé.
+   Tema: o tema.js põe data-tema="claro" | "escuro" no <html> antes de pintar (o do sistema até a
+   pessoa escolher no botão ☀️/🌙). Sem o tema.js, vale o do sistema pela media query.
+   Sem fontes de fora (a CSP só libera o próprio site). */
+:root {
+  color-scheme: light;
+  --bg: #f7f4f0;
+  --painel: #fffdfb;
+  --campo: #fbf8f5;
+  --borda: #e6ddd3;
+  --borda-campo: #958779;
+  --texto: #1c1c1e;
+  --texto-2: #4a4540;
+  --texto-3: #6e6862;
+  --acento: #e8641e;
+  --acento-texto: #b23a0a;
+  --acento-suave: #fde9dd;
+  --botao-fundo: #c2410c;
+  --botao-texto: #ffffff;
+  --ok: #17761a;
+  --ok-fundo: #e3f4e1;
+  --aviso: #8a5a00;
+  --aviso-fundo: #fdf1d6;
+  --critico: #b42318;
+  --logo-tinta: #1d1a18;
+  --aurora-1: rgba(255, 174, 92, 0.38);
+  --aurora-2: rgba(255, 133, 88, 0.20);
+  --chamada-1: #fff1e6;
+  --chamada-2: #fde2cf;
+  --sombra: 0 1px 2px rgba(29, 26, 24, 0.06), 0 12px 32px rgba(29, 26, 24, 0.08);
+  --f-titulo: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --f-texto: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --bg: #0e0e10; --painel: #151517; --campo: #1c1c1f; --borda: #2a2a2f; --borda-campo: #6b6b74;
+    --texto: #f2f2f3; --texto-2: #b4b4bc; --texto-3: #8c8c96;
+    --acento: #ff6b2c; --acento-texto: #ff8a52; --acento-suave: rgba(255, 107, 44, 0.14);
+    --botao-fundo: #ff6b2c; --botao-texto: #1a0d06;
+    --ok: #4cc94c; --ok-fundo: rgba(12, 163, 12, 0.16); --aviso: #fab219; --aviso-fundo: rgba(250, 178, 25, 0.14);
+    --critico: #ff8f8f;
+    --logo-tinta: #f7f3ef; --aurora-1: rgba(255, 140, 60, 0.14); --aurora-2: rgba(255, 107, 44, 0.08);
+    --chamada-1: #1d1510; --chamada-2: #2a1709;
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-tema="escuro"] {
+  --bg: #0e0e10; --painel: #151517; --campo: #1c1c1f; --borda: #2a2a2f; --borda-campo: #6b6b74;
+  --texto: #f2f2f3; --texto-2: #b4b4bc; --texto-3: #8c8c96;
+  --acento: #ff6b2c; --acento-texto: #ff8a52; --acento-suave: rgba(255, 107, 44, 0.14);
+  --botao-fundo: #ff6b2c; --botao-texto: #1a0d06;
+  --ok: #4cc94c; --ok-fundo: rgba(12, 163, 12, 0.16); --aviso: #fab219; --aviso-fundo: rgba(250, 178, 25, 0.14);
+  --critico: #ff8f8f;
+  --logo-tinta: #f7f3ef; --aurora-1: rgba(255, 140, 60, 0.14); --aurora-2: rgba(255, 107, 44, 0.08);
+  --chamada-1: #1d1510; --chamada-2: #2a1709;
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+/* O hidden vence qualquer display das classes. */
+[hidden] { display: none !important; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background:
+    radial-gradient(60% 40% at 90% 0%, var(--aurora-1), transparent 70%),
+    radial-gradient(50% 35% at 0% 8%, var(--aurora-2), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+  color: var(--texto);
+  font: 15px/1.5 var(--f-texto);
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--f-titulo); text-wrap: balance; }
+button, input { font: inherit; color: inherit; }
+a { color: var(--acento-texto); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 6px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.pagina {
+  max-width: 1200px; margin: 0 auto; display: grid; gap: 28px;
+  padding-block: 24px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.conteudo { display: grid; gap: 28px; min-width: 0; }
+.sem-script { padding: 14px 16px; border-radius: 12px; background: var(--aviso-fundo); color: var(--aviso); font-weight: 600; }
+
+/* ---------- Topo e abertura ---------- */
+.topo { display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.logo { width: 140px; height: auto; color: var(--logo-tinta); display: block; }
+.abertura { grid-area: abertura; display: grid; gap: 12px; justify-items: start; min-width: 0; }
+.abertura h1 { font-size: clamp(30px, 5.2vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; max-width: 22ch; }
+.abertura p { color: var(--texto-2); font-size: 16.5px; max-width: 58ch; }
+.abertura .preco {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; padding: 7px 14px; border-radius: 12px;
+  background: var(--acento-suave); color: var(--acento-texto); font-size: 14px; font-weight: 600;
+}
+.abertura .preco strong { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.botao-sec {
+  border: 1px solid var(--borda-campo); background: var(--painel); color: var(--texto); border-radius: 10px; padding: 10px 14px;
+  font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.botao-sec:hover { border-color: var(--acento); }
+/* Botão do tema (tema.js): oferece o outro tema; o ícone sai daqui, pelo data-tema. */
+.botao-tema { width: 44px; height: 44px; padding: 0; justify-content: center; font-size: 18px; line-height: 1; flex: none; }
+.botao-tema .tema-lua { display: none; }
+:root[data-tema="claro"] .botao-tema .tema-sol { display: none; }
+:root[data-tema="claro"] .botao-tema .tema-lua { display: inline; }
+
+/* ---------- Grade: abertura, números da loja e "Além da economia" à esquerda, o resultado à direita ----------
+   A última linha é 1fr: a altura do resultado (que ocupa as três linhas) sobra para ela, e "Além da
+   economia" fica colado no formulário. No celular: abertura, formulário, resultado e "Além da economia". */
+.grade {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); grid-template-rows: auto auto 1fr;
+  grid-template-areas: "abertura resultado" "form resultado" "alem resultado"; gap: 24px; align-items: start;
+}
+@media (max-width: 960px) {
+  .grade { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "abertura" "form" "resultado" "alem"; }
+}
+
+.formulario { grid-area: form; display: grid; gap: 16px; min-width: 0; }
+.bloco { background: var(--painel); border: 1px solid var(--borda); border-radius: 18px; padding: 22px; display: grid; gap: 18px; min-width: 0; }
+.bloco-cabeca { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.bloco h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-3); }
+.exemplo {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+  background: var(--acento-suave); color: var(--acento-texto); font-weight: 600; font-size: 13px;
+}
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 18px; }
+.campo { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.campo label { font-weight: 650; font-size: 15px; }
+.dica { font-size: 13px; line-height: 1.4; color: var(--texto-3); }
+.dica.alerta { color: var(--aviso); font-weight: 600; }
+.entrada { position: relative; }
+/* 16px nos campos: menos que isso, o iPhone dá zoom na página ao tocar no campo. */
+.entrada input {
+  width: 100%; padding: 12px 12px; border: 1px solid var(--borda-campo); border-radius: 10px;
+  background: var(--campo); font-weight: 650; font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.entrada input:focus-visible { outline: 2px solid var(--acento); outline-offset: 0; border-color: var(--acento); }
+.entrada input[aria-invalid="true"] { border-color: var(--critico); box-shadow: 0 0 0 1px var(--critico); }
+.entrada .pre, .entrada .pos { position: absolute; top: 50%; transform: translateY(-50%); color: var(--texto-3); font-size: 14px; pointer-events: none; }
+.entrada .pre { left: 12px; }
+.entrada .pos { right: 12px; }
+.entrada.com-pre input { padding-left: 40px; }
+.entrada.com-pos input { padding-right: 76px; }
+
+details.ajuda { border-top: 1px dashed var(--borda); padding-top: 12px; }
+details.ajuda summary { cursor: pointer; color: var(--acento-texto); font-weight: 600; font-size: 14px; width: fit-content; }
+details.ajuda summary span { color: var(--texto-3); font-weight: 500; }
+details.ajuda .ajuda-corpo { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 12px; }
+details.ajuda .ajuda-corpo .campo { flex: 1 1 150px; }
+details.ajuda .ajustes-corpo { margin-top: 12px; }
+details.ajuda > .dica { margin-top: 8px; }
+details.ajuda > .dica:empty { display: none; }
+
+/* Barra de economia presa embaixo, só no celular, enquanto se preenche. */
+.barra-econ { display: none; }
+@media (max-width: 960px) {
+  .barra-econ {
+    display: flex; position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); z-index: 5;
+    gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 14px;
+    background: var(--painel); border: 1px solid var(--borda); color: var(--texto); text-decoration: none; box-shadow: var(--sombra);
+  }
+  /* Uma linha só (49 px): o número nunca quebra; em tela estreita sai o "Ver a conta". */
+  .barra-econ span, .barra-econ strong { white-space: nowrap; }
+  .barra-econ strong { font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .barra-econ .pos { color: var(--ok); }
+  .barra-econ small { color: var(--acento-texto); font-weight: 600; white-space: nowrap; }
+  /* O campo focado (Tab ou "próximo" do teclado) para acima da barra, não atrás dela. */
+  html { scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); }
+}
+@media (max-width: 399px) {
+  .barra-econ small { display: none; }
+}
+
+/* ---------- Resultado ---------- */
+.resultado { grid-area: resultado; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 16px; min-width: 0; scroll-margin-top: 16px; }
+@media (max-width: 960px) { .resultado { position: static; } }
+.cartao { background: var(--painel); border: 1px solid var(--borda); border-radius: 18px; padding: 22px; display: grid; gap: 18px; min-width: 0; }
+.cartao-principal { box-shadow: var(--sombra); }
+.econ-principal { display: grid; gap: 6px; }
+.rotulo { font-family: var(--f-texto); font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-3); }
+.grande { font-family: var(--f-titulo); font-size: clamp(38px, 6.4vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; font-variant-numeric: tabular-nums; color: var(--ok); overflow-wrap: anywhere; }
+.ano { font-size: 18px; font-weight: 700; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+
+.sem-economia, .falta { display: grid; gap: 8px; }
+.sem-economia-titulo { font-family: var(--f-titulo); font-size: 22px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+.sem-economia p:not(.sem-economia-titulo), .falta p { color: var(--texto-2); font-size: 15px; }
+.falta p { font-weight: 600; }
+
+.compara { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compara div { background: var(--campo); border: 1px solid var(--borda); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; min-width: 0; align-content: start; }
+.compara .compara-pz { border-color: var(--acento); background: var(--acento-suave); }
+.compara span { font-size: 13px; color: var(--texto-3); font-weight: 650; }
+.compara .compara-pz span { color: var(--acento-texto); }
+.compara strong { font-size: clamp(17px, 4.6vw, 21px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.compara small { font-size: 12.5px; line-height: 1.35; color: var(--texto-3); }
+.compara-nota { grid-column: 1 / -1; font-size: 13px; color: var(--texto-2); }
+/* Em tela bem estreita (320 px), "Hoje" e "Com o Prazzo" um embaixo do outro: lado a lado, o valor quebraria no meio. */
+@media (max-width: 359px) { .compara { grid-template-columns: minmax(0, 1fr); } }
+
+.cta { display: grid; gap: 8px; }
+.botao {
+  border: 0; background: var(--botao-fundo); color: var(--botao-texto); border-radius: 12px; padding: 12px 18px;
+  font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  text-align: center;
+}
+.botao:hover { filter: brightness(1.06); }
+.botao-grande { font-size: 17.5px; padding: 15px 22px; min-height: 54px; box-shadow: 0 6px 18px rgba(194, 65, 12, 0.25); }
+.cta .botao { width: 100%; }
+.cta-numero { font-size: 14.5px; color: var(--texto-2); text-align: center; }
+.cta-numero strong { color: var(--texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cta-dica { font-size: 13px; color: var(--texto-3); text-align: center; }
+.cta-dica:empty { display: none; }
+
+ol.conta { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: passo; }
+ol.conta li { counter-increment: passo; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+ol.conta li::before {
+  content: counter(passo); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--acento-suave); color: var(--acento-texto); font: 700 12px/1 var(--f-texto);
+}
+ol.conta .o-que { font-size: 13px; color: var(--texto-3); display: block; }
+ol.conta code { font-family: var(--f-mono); font-size: 13.5px; color: var(--texto); white-space: normal; overflow-wrap: anywhere; }
+ol.conta li.destaque code { font-weight: 700; color: var(--ok); }
+.nota { font-size: 13.5px; color: var(--texto-2); padding: 10px 12px; border-radius: 10px; background: var(--campo); border: 1px solid var(--borda); }
+.nota:empty { display: none; }
+
+/* ---------- Além da economia ---------- */
+.alem { grid-area: alem; display: grid; gap: 14px; min-width: 0; padding-top: 8px; }
+.alem h2, .chamada h2 { font-size: clamp(24px, 3.4vw, 30px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.beneficios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.beneficios li {
+  background: var(--painel); border: 1px solid var(--borda); border-radius: 16px; padding: 18px;
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start;
+}
+.beneficios svg {
+  width: 40px; height: 40px; padding: 8px; border-radius: 12px; background: var(--acento-suave);
+  fill: none; stroke: var(--acento-texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.beneficios strong { display: block; font-size: 15.5px; margin-bottom: 2px; }
+.beneficios p { color: var(--texto-2); font-size: 14px; }
+
+/* ---------- Chamada final e rodapé ---------- */
+.chamada {
+  display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between;
+  padding: 26px; border-radius: 20px; border: 1px solid var(--borda);
+  background: linear-gradient(120deg, var(--chamada-1), var(--chamada-2));
+}
+.chamada > div { display: grid; gap: 8px; flex: 1 1 320px; min-width: 0; }
+.chamada p { color: var(--texto-2); }
+.chamada p strong { color: var(--texto); white-space: nowrap; }
+.chamada .botao { flex: 0 1 auto; }
+@media (max-width: 560px) { .chamada .botao { width: 100%; } }
+.rodape { display: grid; gap: 4px; padding-top: 18px; border-top: 1px solid var(--borda); font-size: 13px; color: var(--texto-3); }
+.rodape a { font-weight: 600; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .botao { transition: filter 0.15s; } }
+
+/* Celular pequeno: abertura e cartões mais justos, para "Quantas lojas?" aparecer inteiro acima da barra na primeira tela. */
+@media (max-width: 420px) {
+  .pagina { padding-top: 16px; gap: 20px; }
+  .conteudo, .grade { gap: 20px; }
+  .abertura { gap: 10px; }
+  .abertura h1 { font-size: 27px; }
+  .abertura p { font-size: 15.5px; }
+  .bloco, .cartao { padding: 18px; gap: 16px; }
+  .chamada { padding: 20px; }
+}

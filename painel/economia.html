@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Página pública (sem login) e sem nuvem: a política não libera endereço de fora; o único link de fora é o do WhatsApp. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Simule em 1 minuto quanto a sua loja economiza em etiquetas de validade com o Prazzo. Mensalidade: R$ 99,90 por loja/mês.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Prazzo">
+  <meta property="og:title" content="Quanto você economiza com o Prazzo">
+  <meta property="og:description" content="Simule em 1 minuto quanto a sua loja economiza em etiquetas de validade. Mensalidade: R$ 99,90 por loja/mês.">
+  <link rel="icon" href="icone.png">
+  <link rel="apple-touch-icon" href="icone.png">
+  <!-- Tema claro/escuro antes de pintar (o mesmo das outras páginas do site). -->
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="economia.css">
+  <title>Quanto você economiza com o Prazzo</title>
+  <script type="module" src="economia.js"></script>
+</head>
+<body>
+<div class="pagina">
+  <header class="topo">
+    <svg class="logo" viewBox="0 0 351 72" role="img" aria-label="Prazzo">
+      <defs>
+        <linearGradient id="econ-laranja" x1="8" y1="8" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ff9640"/>
+          <stop offset="1" stop-color="#ec4f1c"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(-8.4 -8.8) scale(1.4)">
+        <path fill="url(#econ-laranja)" fill-rule="evenodd" d="M15 9H39.2a6 6 0 0 1 4.6 2.15L57.6 27.9a6.4 6.4 0 0 1 0 8.2L43.8 52.85A6 6 0 0 1 39.2 55H15a9 9 0 0 1-9-9V18a9 9 0 0 1 9-9ZM48.5 28.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8Z"/>
+        <circle cx="25.5" cy="32" r="13.2" fill="#fff"/>
+        <path d="M25.5 21.4v1.9M36.1 32h-1.9M25.5 42.6v-1.9M14.9 32h1.9" stroke="#f6b48f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20.6 31.2 25.5 35.6 32.4 26.6" fill="none" stroke="#ec4f1c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="25.5" cy="35.6" r="1.9" fill="#ec4f1c"/>
+      </g>
+      <g transform="translate(89.6 -12)" fill="currentColor">
+        <g fill="none" stroke="currentColor" stroke-width="13">
+          <path d="M6.5 16V80M6.5 22.5H28a16.5 16.5 0 0 1 0 33H6.5"/>
+          <path d="M63.5 36V80M63.5 60C63.5 47 69 42.5 84 42.5"/>
+          <path d="M125.5 36V80"/>
+          <circle cx="110" cy="58" r="15.5"/>
+          <circle cx="239" cy="58" r="15.5"/>
+        </g>
+        <path d="M138 36H172V49L155.5 67H172V80H138V67L154.5 49H138ZM177 36H211V49L194.5 67H211V80H177V67L193.5 49H177Z"/>
+      </g>
+    </svg>
+    <button class="botao-sec botao-tema" id="btn-tema" type="button" data-tema-botao title="Tema claro" aria-label="Tema claro"><span class="tema-sol" aria-hidden="true">☀️</span><span class="tema-lua" aria-hidden="true">🌙</span></button>
+  </header>
+
+  <main class="conteudo">
+    <div class="grade">
+      <section class="abertura" aria-labelledby="titulo">
+        <h1 id="titulo">Quanto você economiza com o Prazzo</h1>
+        <p>Coloque os números da sua loja e veja quanto você gasta hoje com etiqueta de validade e quanto fica com o Prazzo.</p>
+        <p class="preco">Mensalidade <strong>R$ 99,90</strong> por loja/mês</p>
+        <noscript><p class="sem-script">A calculadora precisa do JavaScript ligado neste navegador. Fale com a gente no WhatsApp: (21) 99931-6008.</p></noscript>
+      </section>
+
+      <form class="formulario" id="form" autocomplete="off" novalidate>
+        <section class="bloco" aria-labelledby="t-loja">
+          <div class="bloco-cabeca">
+            <h2 id="t-loja">Sua loja</h2>
+            <span class="exemplo" id="selo-exemplo">Valores de exemplo: troque pelos seus</span>
+          </div>
+          <div class="campos">
+            <div class="campo">
+              <label for="lojas">Quantas lojas?</label>
+              <div class="entrada com-pos"><input id="lojas" type="text" inputmode="numeric" value="1"><span class="pos">lojas</span></div>
+            </div>
+            <div class="campo">
+              <label for="etqDia">Quantas etiquetas cada loja usa por dia?</label>
+              <div class="entrada com-pos"><input id="etqDia" type="text" inputmode="numeric" value="80" aria-describedby="d-etqDia"><span class="pos">por dia</span></div>
+              <span class="dica" id="d-etqDia">Conte um dia normal: cada pote, caixa ou porção etiquetada.</span>
+            </div>
+            <div class="campo">
+              <label for="custoHoje">Quanto você paga por etiqueta hoje?</label>
+              <div class="entrada com-pre"><span class="pre">R$</span><input id="custoHoje" type="text" inputmode="decimal" value="0,35" aria-describedby="d-custoHoje"></div>
+              <span class="dica" id="d-custoHoje">Compra em rolo? Divida o preço do rolo pela quantidade de etiquetas.</span>
+            </div>
+            <div class="campo">
+              <label for="dias">Dias abertos no mês</label>
+              <div class="entrada com-pos"><input id="dias" type="text" inputmode="numeric" value="30"><span class="pos">dias</span></div>
+            </div>
+          </div>
+          <details class="ajuda" id="rolo">
+            <summary>Calcular pelo preço do rolo</summary>
+            <div class="ajuda-corpo">
+              <div class="campo"><label for="roloPreco">Preço do rolo</label><div class="entrada com-pre"><span class="pre">R$</span><input id="roloPreco" type="text" inputmode="decimal" placeholder="0,00"></div></div>
+              <div class="campo"><label for="roloQtd">Etiquetas no rolo</label><div class="entrada"><input id="roloQtd" type="text" inputmode="numeric" placeholder="1.000"></div></div>
+              <button type="button" class="botao-sec" id="usar-rolo">Usar o valor por etiqueta</button>
+            </div>
+            <p class="dica" id="rolo-status" aria-live="polite"></p>
+          </details>
+          <details class="ajuda" id="ajustes">
+            <summary>Ajustes <span>· etiqueta térmica e sistema de hoje</span></summary>
+            <div class="campos ajustes-corpo">
+              <div class="campo">
+                <label for="custoPrazzo">Etiqueta térmica, por unidade</label>
+                <div class="entrada com-pre"><span class="pre">R$</span><input id="custoPrazzo" type="text" inputmode="decimal" value="0,05" aria-describedby="d-custoPrazzo"></div>
+                <span class="dica" id="d-custoPrazzo">Rolo térmico comum, do tamanho da etiqueta.</span>
+              </div>
+              <div class="campo">
+                <label for="sistemaHoje">Sistema que você paga hoje, por loja/mês</label>
+                <div class="entrada com-pre"><span class="pre">R$</span><input id="sistemaHoje" type="text" inputmode="decimal" value="0" aria-describedby="d-sistemaHoje"></div>
+                <span class="dica" id="d-sistemaHoje">0 se hoje a etiqueta é escrita à mão ou sem sistema.</span>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Sem JavaScript, a barra, o número grande, a comparação e a conta ficam escondidos (economia.js os revela). -->
+        <a class="barra-econ" id="barra-econ" href="#resultado" hidden>
+          <span id="b-rotulo">Economia</span>
+          <strong id="b-econ" class="pos"></strong>
+          <small id="b-acao">Ver a conta</small>
+        </a>
+      </form>
+
+      <section class="resultado" id="resultado" aria-label="Resultado">
+        <p class="so-leitor" id="r-anuncio" aria-live="polite" aria-atomic="true"></p>
+        <div class="cartao cartao-principal">
+          <div class="econ-principal" id="r-com-economia" hidden>
+            <span class="rotulo" id="r-rotulo">Economia estimada por mês</span>
+            <span class="grande" id="r-econ-mes"></span>
+            <span class="ano" id="r-econ-ano"></span>
+          </div>
+          <div class="sem-economia" id="r-sem-economia" hidden>
+            <span class="rotulo" id="r-sem-rotulo"></span>
+            <p class="sem-economia-titulo" id="r-sem-titulo"></p>
+            <p id="r-sem-texto"></p>
+          </div>
+          <div class="falta" id="r-falta" hidden>
+            <span class="rotulo">Quase lá</span>
+            <p id="r-falta-texto"></p>
+          </div>
+          <div class="compara" id="r-compara" hidden>
+            <div><span>Hoje</span><strong id="r-hoje-mes"></strong><small id="r-hoje-det"></small></div>
+            <div class="compara-pz"><span>Com o Prazzo</span><strong id="r-pz-mes"></strong><small id="r-pz-det"></small></div>
+            <p class="compara-nota" id="r-impressora">Não inclui a impressora térmica (compra única).</p>
+          </div>
+          <div class="cta">
+            <a class="botao botao-grande" id="quero-ver" href="https://wa.me/5521999316008" target="_blank" rel="noopener">Quero ver funcionando</a>
+            <p class="cta-numero">WhatsApp de vendas: <strong>(21) 99931-6008</strong></p>
+            <p class="cta-dica" id="cta-dica"></p>
+          </div>
+        </div>
+
+        <section class="cartao" id="cartao-conta" aria-labelledby="t-conta" hidden>
+          <h2 class="rotulo" id="t-conta">A conta, passo a passo</h2>
+          <ol class="conta" id="r-conta"></ol>
+          <p class="nota" id="r-equilibrio"></p>
+        </section>
+      </section>
+
+      <section class="alem" aria-labelledby="t-alem">
+        <h2 id="t-alem">Além da economia</h2>
+        <ul class="beneficios">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2V5a2 2 0 0 1 2-2h6.2a2 2 0 0 1 1.4.6l8 8a2 2 0 0 1 0 2.8l-6.2 6.2a2 2 0 0 1-2.8 0l-8-8A2 2 0 0 1 3 11.2Z"/><circle cx="8" cy="8" r="1.6"/></svg>
+            <div><strong>Etiqueta padronizada</strong><p>Cada etiqueta sai igual e legível, com o produto, a data de manipulação, a validade e o responsável.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5M19 6l1.5-1.5"/></svg>
+            <div><strong>Aviso do que está para vencer</strong><p>Você vê o que vence hoje e nos próximos dias, antes de virar perda.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h1.5M20 14v1.5"/></svg>
+            <div><strong>Rastreio de cada etiqueta</strong><p>Cada etiqueta tem um número e um QR code: dá para saber quem fez, quando e o que já foi usado ou descartado.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3zM6.5 18h5M9 14v4M17 8h4v12h-4zM18.5 17.5h1"/></svg>
+            <div><strong>No computador e no celular da loja</strong><p>Imprime pelo computador da loja, e a validade e a contagem por QR code você acompanha também pelo celular.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+            <div><strong>Menos desperdício</strong><p>Com o que vence antes à vista, ele sai primeiro e menos produto vai para o lixo.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6v3H9zM8 5H5.5v15.5h13V5H16M8.5 13.5l2.5 2.5 4.5-4.5"/></svg>
+            <div><strong>Validade organizada para mostrar</strong><p>Etiquetas legíveis e o histórico de cada uma, para quando a fiscalização pedir para ver.</p></div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="chamada" aria-labelledby="t-chamada">
+      <div>
+        <h2 id="t-chamada">Quer ver o Prazzo funcionando na sua loja?</h2>
+        <p>Fale com a gente no WhatsApp <strong>(21) 99931-6008</strong>: mostramos o Prazzo na prática e tiramos as suas dúvidas.</p>
+      </div>
+      <a class="botao botao-grande" id="quero-ver-2" href="https://wa.me/5521999316008" target="_blank" rel="noopener">Quero ver funcionando</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Valores estimados com os números informados. Não inclui a impressora térmica.</p>
+    <p>Mensalidade: R$ 99,90 por loja/mês. WhatsApp de vendas: <a id="whats-rodape" href="https://wa.me/5521999316008" target="_blank" rel="noopener">(21) 99931-6008</a></p>
+  </footer>
+</div>
+</body>
+</html>

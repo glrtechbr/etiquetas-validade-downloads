@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Página pública (sem login) e sem nuvem: a política não libera endereço de fora; a lista de interessados fica neste aparelho. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="icone.png">
+  <link rel="apple-touch-icon" href="icone.png">
+  <!-- Tema claro/escuro antes de pintar (o mesmo das outras páginas do site). -->
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="calculadora.css">
+  <title>Calculadora Prazzo</title>
+  <script type="module" src="calculadora.js"></script>
+</head>
+<body>
+<div class="pagina">
+  <header class="topo">
+    <div class="topo-marca">
+      <svg class="logo" viewBox="0 0 351 72" role="img" aria-label="Prazzo">
+        <defs>
+          <linearGradient id="calc-laranja" x1="8" y1="8" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ff9640"/>
+            <stop offset="1" stop-color="#ec4f1c"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(-8.4 -8.8) scale(1.4)">
+          <path fill="url(#calc-laranja)" fill-rule="evenodd" d="M15 9H39.2a6 6 0 0 1 4.6 2.15L57.6 27.9a6.4 6.4 0 0 1 0 8.2L43.8 52.85A6 6 0 0 1 39.2 55H15a9 9 0 0 1-9-9V18a9 9 0 0 1 9-9ZM48.5 28.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8Z"/>
+          <circle cx="25.5" cy="32" r="13.2" fill="#fff"/>
+          <path d="M25.5 21.4v1.9M36.1 32h-1.9M25.5 42.6v-1.9M14.9 32h1.9" stroke="#f6b48f" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20.6 31.2 25.5 35.6 32.4 26.6" fill="none" stroke="#ec4f1c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="25.5" cy="35.6" r="1.9" fill="#ec4f1c"/>
+        </g>
+        <g transform="translate(89.6 -12)" fill="currentColor">
+          <g fill="none" stroke="currentColor" stroke-width="13">
+            <path d="M6.5 16V80M6.5 22.5H28a16.5 16.5 0 0 1 0 33H6.5"/>
+            <path d="M63.5 36V80M63.5 60C63.5 47 69 42.5 84 42.5"/>
+            <path d="M125.5 36V80"/>
+            <circle cx="110" cy="58" r="15.5"/>
+            <circle cx="239" cy="58" r="15.5"/>
+          </g>
+          <path d="M138 36H172V49L155.5 67H172V80H138V67L154.5 49H138ZM177 36H211V49L194.5 67H211V80H177V67L193.5 49H177Z"/>
+        </g>
+      </svg>
+      <div>
+        <h1>Calculadora de economia</h1>
+        <p>Coloque o consumo de etiquetas do interessado, mostre quanto ele economiza por mês e no ano, e mande a proposta no WhatsApp.</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <span class="exemplo" id="selo-exemplo">Valores de exemplo: troque pelos do interessado</span>
+      <button type="button" class="botao-sec" id="apresentar" aria-pressed="false">Mostrar ao cliente</button>
+      <button class="botao-sec botao-tema" id="btn-tema" type="button" data-tema-botao title="Tema claro" aria-label="Tema claro"><span class="tema-sol" aria-hidden="true">☀️</span><span class="tema-lua" aria-hidden="true">🌙</span></button>
+    </div>
+  </header>
+
+  <noscript><p class="sem-script">A calculadora precisa do JavaScript ligado neste navegador.</p></noscript>
+
+  <form class="grade" id="form" autocomplete="off" novalidate>
+    <div class="formulario">
+      <section class="bloco" aria-labelledby="t-interessado">
+        <div class="bloco-cabeca"><h2 id="t-interessado">O interessado</h2></div>
+        <div class="campos">
+          <div class="campo">
+            <label for="nome">Nome do estabelecimento</label>
+            <div class="entrada"><input id="nome" type="text" placeholder="Ex.: Restaurante Sabor da Casa" maxlength="80"></div>
+          </div>
+          <div class="campo">
+            <label for="contato">Nome do contato</label>
+            <div class="entrada"><input id="contato" type="text" placeholder="Ex.: Carla" maxlength="60"></div>
+          </div>
+          <div class="campo">
+            <label for="indicador">Indicado por</label>
+            <div class="entrada"><input id="indicador" type="text" placeholder="Quem indicou" maxlength="60" aria-describedby="d-indicador"></div>
+            <span class="dica" id="d-indicador">Vai na mensagem: a condição especial é por ser indicação.</span>
+          </div>
+          <div class="campo">
+            <label for="lojas">Número de lojas</label>
+            <div class="entrada"><input id="lojas" type="text" inputmode="numeric" value="3"></div>
+          </div>
+          <div class="campo">
+            <label for="etq">Etiquetas por mês, em cada loja</label>
+            <div class="entrada com-pos"><input id="etq" type="text" inputmode="numeric" value="2.000" aria-describedby="d-etq"><span class="pos">etiquetas</span></div>
+            <span class="dica" id="d-etq">O consumo médio de uma loja num mês.</span>
+          </div>
+        </div>
+        <details class="ajuda">
+          <summary>Ele sabe quantas usa por dia?</summary>
+          <div class="ajuda-corpo">
+            <div class="campo"><label for="etqDia">Etiquetas por dia</label><div class="entrada"><input id="etqDia" type="text" inputmode="numeric" placeholder="80"></div></div>
+            <div class="campo"><label for="diasMes">Dias abertos no mês</label><div class="entrada"><input id="diasMes" type="text" inputmode="numeric" value="30"></div></div>
+            <button type="button" class="botao-sec" id="usar-dia">Usar no mês</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-hoje">
+        <div class="bloco-cabeca"><h2 id="t-hoje">Hoje, sem o Prazzo</h2><span>valores de uma loja</span></div>
+        <div class="campos">
+          <div class="campo">
+            <label for="custoHoje">Quanto ele paga por etiqueta</label>
+            <div class="entrada com-pre"><span class="pre">R$</span><input id="custoHoje" type="text" inputmode="decimal" value="0,35" aria-describedby="d-custoHoje"></div>
+            <span class="dica" id="d-custoHoje">Preço de 1 etiqueta. Compra em rolo? Use a conta do rolo abaixo.</span>
+          </div>
+          <div class="campo">
+            <label for="sistemaHoje">Sistema que ele paga hoje, por loja/mês</label>
+            <div class="entrada com-pre"><span class="pre">R$</span><input id="sistemaHoje" type="text" inputmode="decimal" value="0" aria-describedby="d-sistemaHoje"></div>
+            <span class="dica" id="d-sistemaHoje">0 se usa caneta e fita.</span>
+          </div>
+        </div>
+        <details class="ajuda">
+          <summary>Calcular pelo preço do rolo</summary>
+          <div class="ajuda-corpo">
+            <div class="campo"><label for="hojeRoloPreco">Preço do rolo</label><div class="entrada com-pre"><span class="pre">R$</span><input id="hojeRoloPreco" type="text" inputmode="decimal" placeholder="0,00"></div></div>
+            <div class="campo"><label for="hojeRoloQtd">Etiquetas no rolo</label><div class="entrada"><input id="hojeRoloQtd" type="text" inputmode="numeric" placeholder="1.000"></div></div>
+            <button type="button" class="botao-sec" data-usar-rolo="hoje">Usar o valor por etiqueta</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-prazzo">
+        <div class="bloco-cabeca"><h2 id="t-prazzo">Com o Prazzo</h2><span>valores de uma loja</span></div>
+        <div class="campos">
+          <div class="campo">
+            <label for="tabela">Mensalidade, por loja/mês</label>
+            <div class="entrada com-pre"><span class="pre">R$</span><input id="tabela" type="text" inputmode="decimal" value="99,90"></div>
+          </div>
+          <div class="campo">
+            <label for="condicao">Valor por ser indicação, por loja/mês</label>
+            <div class="entrada com-pre"><span class="pre">R$</span><input id="condicao" type="text" inputmode="decimal" value="99,90" aria-describedby="d-condicao"></div>
+            <span class="dica" id="d-condicao" hidden></span>
+          </div>
+          <div class="campo">
+            <label for="custoPrazzo">Etiqueta térmica, por unidade</label>
+            <div class="entrada com-pre"><span class="pre">R$</span><input id="custoPrazzo" type="text" inputmode="decimal" value="0,05" aria-describedby="d-custoPrazzo"></div>
+            <span class="dica" id="d-custoPrazzo">Rolo térmico comum, do tamanho da etiqueta.</span>
+          </div>
+          <div class="campo">
+            <label for="invest">Impressoras a comprar, total</label>
+            <div class="entrada com-pre"><span class="pre">R$</span><input id="invest" type="text" inputmode="decimal" value="0" aria-describedby="d-invest"></div>
+            <span class="dica" id="d-invest">Some as impressoras térmicas que faltam. 0 só se cada loja já tem uma.</span>
+          </div>
+        </div>
+        <div class="chave">
+          <input id="aplicarIndicacao" type="checkbox">
+          <div>
+            <label for="aplicarIndicacao">Aplicar o valor por ser indicação</label>
+            <p class="dica">Desligado (o normal), a conta usa a mensalidade. Ligue só para uma condição especial de indicação.</p>
+          </div>
+        </div>
+        <details class="ajuda">
+          <summary>Calcular pelo preço do rolo térmico</summary>
+          <div class="ajuda-corpo">
+            <div class="campo"><label for="pzRoloPreco">Preço do rolo</label><div class="entrada com-pre"><span class="pre">R$</span><input id="pzRoloPreco" type="text" inputmode="decimal" placeholder="0,00"></div></div>
+            <div class="campo"><label for="pzRoloQtd">Etiquetas no rolo</label><div class="entrada"><input id="pzRoloQtd" type="text" inputmode="numeric" placeholder="1.000"></div></div>
+            <button type="button" class="botao-sec" data-usar-rolo="pz">Usar o valor por etiqueta</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="bloco vendedor so-vendedor" aria-labelledby="t-vendedor">
+        <div class="bloco-cabeca"><h2 id="t-vendedor">Só para você</h2><span>some em “Mostrar ao cliente”</span></div>
+        <div class="campos">
+          <div class="campo">
+            <label for="meta">Meta de economia, por mês</label>
+            <div class="entrada com-pre"><span class="pre">R$</span><input id="meta" type="text" inputmode="decimal" value="1.000" aria-describedby="d-meta"></div>
+            <span class="dica" id="d-meta">Economia acima disso costuma fechar a venda. 0 desliga a meta.</span>
+          </div>
+          <div class="campo">
+            <label for="vendedor">Seu nome</label>
+            <div class="entrada"><input id="vendedor" type="text" placeholder="Para se apresentar na mensagem" maxlength="60"></div>
+          </div>
+          <div class="campo largo">
+            <label for="obs">Próximo passo</label>
+            <div class="entrada"><input id="obs" type="text" placeholder="Ex.: ligar sexta para marcar a demonstração" maxlength="140" aria-describedby="d-obs"></div>
+            <span class="dica" id="d-obs">Fica na lista de interessados. Não vai na mensagem.</span>
+          </div>
+        </div>
+      </section>
+
+      <a class="barra-econ" id="barra-econ" href="#resultado">
+        <span>Economia</span>
+        <strong id="b-econ" class="pos">R$ 0,00 por mês</strong>
+        <small>Ver a conta</small>
+      </a>
+    </div>
+
+    <aside class="resultado" id="resultado" aria-label="Resultado">
+      <p class="so-leitor" id="r-anuncio" aria-live="polite" aria-atomic="true"></p>
+      <section class="cartao cartao-principal">
+        <div class="econ-principal">
+          <span class="rotulo" id="r-rotulo">Economia por mês</span>
+          <span class="grande pos" id="r-econ-mes">R$ 0,00</span>
+          <span class="ano" id="r-econ-ano">R$ 0,00 no ano</span>
+        </div>
+        <span class="selo ok so-vendedor" id="r-selo" hidden></span>
+        <p class="meta-dica so-vendedor" id="r-meta-dica" hidden></p>
+        <div class="compara">
+          <div><span>Hoje, por mês</span><strong id="r-hoje-mes">R$ 0,00</strong><small id="r-hoje-loja">R$ 0,00 por loja</small></div>
+          <div><span>Com o Prazzo, por mês</span><strong id="r-pz-mes">R$ 0,00</strong><small id="r-pz-loja">R$ 0,00 por loja</small></div>
+        </div>
+      </section>
+
+      <section class="cartao">
+        <span class="rotulo">A conta, passo a passo</span>
+        <ol class="conta" id="r-conta"></ol>
+      </section>
+
+      <section class="cartao">
+        <span class="rotulo">Em 1 ano</span>
+        <div class="fatos" id="r-fatos"></div>
+      </section>
+
+      <section class="cartao">
+        <span class="rotulo">Mensagem para o interessado</span>
+        <div class="campo">
+          <label for="whats">WhatsApp do interessado</label>
+          <div class="entrada"><input id="whats" type="tel" inputmode="tel" placeholder="(21) 90000-0000" maxlength="24" aria-describedby="d-whats"></div>
+          <span class="dica" id="d-whats">Com o número, “Abrir no WhatsApp” já abre a conversa com ele.</span>
+        </div>
+        <div class="mensagem" id="r-msg"></div>
+        <div class="acoes">
+          <button type="button" class="botao" id="copiar">Copiar mensagem</button>
+          <a class="botao-sec" id="abrir-whats" href="https://wa.me/" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+        </div>
+        <p class="aviso-linha" id="copiar-status" aria-live="polite"></p>
+      </section>
+
+      <section class="cartao so-vendedor" id="cartao-salvar">
+        <span class="rotulo">Lista de interessados</span>
+        <div class="acoes">
+          <button type="button" class="botao" id="salvar">Salvar interessado</button>
+          <button type="button" class="botao-sec" id="novo">Novo cálculo</button>
+        </div>
+        <p class="status-salvar" id="salvar-status" aria-live="polite"></p>
+        <p class="dica">A lista fica salva só neste aparelho e neste navegador.</p>
+      </section>
+    </aside>
+  </form>
+
+  <section class="lista-sec so-vendedor" id="lista-sec" aria-labelledby="t-lista">
+    <div class="lista-cabeca">
+      <div class="lista-titulo">
+        <h2 id="t-lista">Interessados mapeados</h2>
+        <p class="dica">A lista fica salva só neste aparelho e neste navegador. Para guardar uma cópia ou abrir no Excel, baixe a lista.</p>
+      </div>
+      <div class="resumo" id="resumo"></div>
+    </div>
+    <p class="aviso-lista" id="aviso-lista" role="status" hidden></p>
+    <div class="barra-lista">
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por andamento"></div>
+      <button type="button" class="botao-sec" id="baixar-csv" disabled>Baixar a lista (CSV)</button>
+    </div>
+    <div class="lista" id="lista">
+      <div class="lista-vazia">
+        <strong>Carregando a lista…</strong>
+        <p>Os interessados salvos aparecem aqui, com a economia, a mensalidade e o andamento da venda.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
